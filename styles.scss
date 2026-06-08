@@ -1,0 +1,178 @@
+/*-- scss:defaults --*/
+
+$git-orange: #F05133;
+$navy:       #1B2A41;
+$slate:      #3D5A7A;
+$teal:       #2EC4B6;
+$font-size-root: 28px;
+
+/*-- scss:rules --*/
+
+/* ── global font-size reduction (~30% smaller than RevealJS default 40px) ── */
+.reveal {
+  font-size: 28px;
+}
+
+/* --- slide chrome -------------------------------------------------------- */
+.reveal .slide-number {
+  font-size: 0.6em;
+  color: #666;
+}
+
+.reveal .footer {
+  font-size: 0.5em;
+  color: #888;
+}
+
+/* --- section header slides ----------------------------------------------- */
+.section-title {
+  background: linear-gradient(135deg, $navy 0%, $slate 100%);
+  color: white !important;
+}
+
+.section-title h1,
+.section-title h2 {
+  color: white !important;
+}
+
+/* --- colour callouts for consistent legend -------------------------------- */
+.branch-label {
+  color: $git-orange;
+  font-weight: bold;
+}
+
+.local-label {
+  color: $navy;
+  font-weight: bold;
+}
+
+.remote-label {
+  color: $teal;
+  font-weight: bold;
+}
+
+/* --- key concept boxes ----------------------------------------------------- */
+.key-concept {
+  background: #f0f4ff;
+  border-left: 5px solid $slate;
+  padding: 0.5em 1em;
+  border-radius: 0 6px 6px 0;
+  margin: 0.5em 0;
+}
+
+.formula-box {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.8em 1.2em;
+  margin: 0.4em 0;
+}
+
+/* --- code blocks ---------------------------------------------------------- */
+.reveal pre code {
+  font-size: 0.68em;
+  line-height: 1.45;
+}
+
+.reveal pre.terminal-output code {
+  background: #777777;
+  color: #f0f0f0;
+}
+
+/* --- two-column helper ---------------------------------------------------- */
+.col-left  { width: 48%; float: left;  padding-right: 1%; }
+.col-right { width: 48%; float: right; padding-left:  1%; }
+.clearfix::after { content: ""; display: table; clear: both; }
+
+/* --- objective list ------------------------------------------------------- */
+.objective-list {
+  font-size: 1.05em;
+  line-height: 2;
+}
+
+.objective-list li {
+  padding: 0.1em 0;
+}
+
+/* --- splash slide --------------------------------------------------------- */
+.splash h1 {
+  font-size: 1.8em;
+  color: $navy;
+  margin-bottom: 0.4em;
+}
+
+.splash .subtitle {
+  font-size: 1.1em;
+  color: #555;
+  margin-top: 0.2em;
+}
+
+/* --- small caption text --------------------------------------------------- */
+.caption {
+  font-size: 0.6em;
+  color: #888;
+  font-style: italic;
+}
+
+/* --- highlight / warning boxes --------------------------------------------- */
+.highlight-box {
+  background: #fffbe6;
+  border: 1px solid #f0c040;
+  border-radius: 6px;
+  padding: 0.6em 1em;
+  margin: 0.4em 0;
+}
+
+.warning-box {
+  background: #fff0f0;
+  border: 1px solid $git-orange;
+  border-radius: 6px;
+  padding: 0.6em 1em;
+  margin: 0.4em 0;
+}
+
+.do-box {
+  background: #eefcf3;
+  border: 1px solid $teal;
+  border-radius: 6px;
+  padding: 0.6em 1em;
+  margin: 0.4em 0;
+}
+
+/* --- "messy folder" listing ------------------------------------------------ */
+.messy-folder {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-family: monospace;
+  font-size: 0.6em;
+  line-height: 1.7;
+  padding: 0.8em 1.2em;
+  border-radius: 6px;
+}
+
+.messy-folder .new {
+  color: $git-orange;
+}
+
+/* --- "git-managed folder" listing ------------------------------------------ */
+.git-folder {
+  background: #f3fbf9;
+  color: $navy;
+  font-family: monospace;
+  font-size: 0.6em;
+  line-height: 1.7;
+  padding: 0.8em 1.2em;
+  border: 1px dashed $teal;
+  border-radius: 6px;
+}
+
+.git-folder .hidden {
+  color: $teal;
+  font-style: italic;
+}
+
+/* --- mermaid diagrams ------------------------------------------------------ */
+.mermaid {
+  display: flex;
+  justify-content: center;
+}

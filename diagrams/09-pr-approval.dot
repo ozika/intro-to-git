@@ -1,0 +1,20 @@
+digraph pr_approval {
+  rankdir=LR;
+  bgcolor="transparent";
+  nodesep=0.6;
+  ranksep=0.9;
+  fontname="Helvetica";
+
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=12,
+        fontcolor="white", penwidth=0, margin="0.22,0.14"];
+  edge [fontname="Helvetica", fontsize=11, fontcolor="#333333", penwidth=2,
+        color="#9aa7b5", arrowsize=0.8];
+
+  branch  [label="📤  origin/working-branch", fillcolor="#F05133"];
+  pr      [label="🔀  Pull Request opened", fillcolor="#3D5A7A"];
+  review  [label="👀  Reviewer checks the code\n  and leaves comments", fillcolor="#3D5A7A"];
+  approve [label="✅  Approved", fillcolor="#2EC4B6", fontcolor="#06302d"];
+  merged  [label="🎉  Merged into main", fillcolor="#1B2A41"];
+
+  branch -> pr -> review -> approve -> merged;
+}

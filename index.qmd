@@ -1,0 +1,885 @@
+---
+title: "Introduction to Git"
+subtitle: "A hands-on introduction to version control for the lab"
+author: "Ondrej Zika"
+institute: "Assistant Professor, University College Dublin"
+date: "9/6/2026"
+logo: img/logo.png
+format:
+  revealjs:
+    theme: [default, styles.scss]
+    slide-number: c/t
+    width: 1600
+    height: 900
+    margin: 0.04
+    center: false
+    highlight-style: github
+    code-overflow: wrap
+    footer: "Ondrej Zika | University College Dublin | 9th June 2026"
+    html-math-method: katex
+resources:
+  - img/
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Learning objectives {.section-title background-color="#2c3e50"}
+
+---
+
+## Session objectives
+
+::: {.objective-list}
+
+1. What **version control** is, and what **Git** actually does
+2. The basic building blocks: **repositories, commits, branches, commit messages, remotes**
+3. **GitHub** — sharing and collaborating in the cloud
+4. The **UMI Lab workflow** — how we set up and use Git day to day
+
+:::
+
+<br>
+
+::: {.key-concept}
+By the end of this session you should be able to start tracking a project with Git,
+save your work as a series of meaningful snapshots, and share it with your
+collaborators on GitHub — confident that nothing you commit is ever truly lost.
+:::
+
+---
+
+# Section 1 — Why version control? {.section-title background-color="#2c3e50"}
+
+---
+
+## What is version control?
+
+:::: {.columns}
+::: {.column width="55%"}
+
+**The original goal:** keep track of *different versions of the same files*
+over time — without losing any of them, and without losing your mind in the
+process.
+
+<br>
+
+::: {.key-concept}
+A version control system records changes to a file (or a whole project)
+so that you can recall any earlier version later — and see exactly
+**what** changed, **when**, and **why**.
+:::
+
+:::
+::: {.column width="45%"}
+
+**Two everyday examples**
+
+- 📄 **A manuscript** — you need the full version for the journal, a
+  shortened version for a conference talk, and later an adapted version
+  for a different journal after a rejection
+- 🧪 **An experimental task** — you want to try a new condition or feature,
+  but you'll almost certainly want to come back to the original version too
+
+:::
+::::
+
+---
+
+## Sound familiar?
+
+This is how most of us *start out* trying to keep track of versions —
+by encoding the version number into the file name itself:
+
+::: {.messy-folder}
+manuscript.docx <br>
+manuscript_v2.docx <br>
+manuscript_v2_edits_AB.docx <br>
+manuscript_v3_FINAL.docx <br>
+manuscript_v3_FINAL_reviewer_comments.docx <br>
+<span class="new">manuscript_v3_FINAL_FINAL.docx</span> <br>
+<span class="new">manuscript_v3_FINAL_FINAL_USE_THIS_ONE.docx</span> <br>
+:::
+
+::: {.warning-box}
+**Why this falls apart:** Which file is current? What actually changed
+between `v2` and `v3`? What if two people edit the manuscript at the same
+time? There is no record of *why* a change was made — and one careless
+click can overwrite, or delete, the wrong file for good.
+:::
+
+---
+
+## Instead — use Git!
+
+:::: {.columns}
+::: {.column width="48%"}
+
+With Git, there is only **one** file — or one project folder — visible on
+your computer. Every version is still there, but it lives *inside* the
+project, quietly tracked and ready to be revisited at any time.
+
+<br>
+
+::: {.key-concept}
+ You can always step back to an
+earlier point in the project's history — or branch off sideways to try
+something new — without ever duplicating a single file.
+:::
+
+You can keep a steady **main line of work** moving forward, while a
+**secondary, experimental line** explores a new idea in parallel — and
+later bring the useful parts back together.
+
+:::
+::: {.column width="52%"}
+
+![](img/branch-concept.png){width="100%"}
+
+::: {.caption}
+A steady main line of work, with a separate line exploring an experimental
+condition — both fully preserved, both always reachable.
+:::
+
+:::
+::::
+
+---
+
+## The same project — two different folders
+
+:::: {.columns}
+::: {.column width="50%"}
+
+**Without Git** — every version gets its own file, and its own slightly
+more elaborate name
+
+::: {.messy-folder}
+manuscript.docx <br>
+manuscript_v2.docx <br>
+manuscript_v2_edits_AB.docx <br>
+manuscript_v3_FINAL.docx <br>
+manuscript_v3_FINAL_reviewer_comments.docx <br>
+<span class="new">manuscript_v3_FINAL_FINAL.docx</span> <br>
+<span class="new">manuscript_v3_FINAL_FINAL_USE_THIS_ONE.docx</span> <br>
+:::
+
+:::
+::: {.column width="50%"}
+
+**With Git** — one file. Every version is still there — just tucked away,
+quietly, where it won't get in your way
+
+::: {.git-folder}
+manuscript.docx <br>
+<span class="hidden">.git/&nbsp;&nbsp;(hidden — every version lives here)</span>
+:::
+
+::: {.caption}
+Nothing was duplicated, renamed, or thrown away — it's all still there,
+one `git checkout` away.
+:::
+
+:::
+::::
+
+---
+
+# Section 2 — How does Git work? {.section-title background-color="#2c3e50"}
+
+---
+
+## Many ways to talk to Git
+
+Git itself is just a program that lives on your computer — but there are
+many different ways to interact with it:
+
+::: {.objective-list}
+
+- 🖥️ **The command line** — what we will focus on today: it works
+  everywhere, and every tutorial, forum post and AI assistant speaks this
+  language first
+- 🐙 **GitKraken** — a graphical client that draws the branch structure of
+  your project for you
+- 🖱️ **GitHub Desktop** — a simple visual app for the everyday tasks
+  (commit, push, pull)
+- 🧩 **VS Code** (and most other code editors) — Git is built right into
+  the interface while you write
+
+:::
+
+::: {.key-concept}
+All of these are simply different windows onto the **same underlying
+repository**. What you do in one is immediately visible in the others —
+so it is worth learning the command line first, and adding a graphical
+tool later if you find it helpful.
+:::
+
+---
+
+## Initialising a repository
+
+:::: {.columns}
+::: {.column width="50%"}
+
+Imagine a folder containing a single file. Right now, it is just an
+ordinary folder — Git knows nothing about it.
+
+To start tracking it, we tell Git to set up a repository **right here**:
+
+```bash
+git init
+```
+
+Git replies:
+
+```{.bash .terminal-output}
+Initialized empty Git repository in
+talks/2026-intro-to-git/.git/
+```
+
+Under the hood, Git has created a hidden folder called **`.git`** — this
+*is* the repository: a small database holding every version of every file
+you choose to track.
+
+:::
+::: {.column width="50%"}
+
+::: {.warning-box}
+**Careful!** Because `.git` is a hidden folder, it is tempting to delete
+it when "tidying up" a project directory. Don't — deleting `.git`
+permanently destroys your project's *entire* history, with no way back.
+:::
+
+::: {.key-concept}
+`git init` only has to be run **once** per project — from then on, Git
+quietly watches the folder for you.
+:::
+
+:::
+::::
+
+---
+
+## Tracking changes: staging and commits
+
+Every time we want Git to "remember" a particular version of our work, we
+do **two** things:
+
+:::: {.columns}
+::: {.column width="48%"}
+
+**1 — Staging**: tell Git *which* changes you want it to remember next
+
+```bash
+git add manuscript.txt
+
+# or, to stage everything that changed:
+git add -A
+```
+
+**2 — Committing**: bundle the staged changes into one permanent,
+timestamped snapshot
+
+```bash
+git commit -m "Added results section to manuscript"
+```
+
+::: {.key-concept}
+Think of a commit as a rung on a ladder through time — a labelled point
+you can always climb back down to, in order or out of order.
+:::
+
+:::
+::: {.column width="52%"}
+
+Each commit is identified by a long hash, e.g.
+`f217d9f46d1c989de5eabf24c0f49abf3045152a` — accurate, but not very
+memorable. That's why every commit also carries a short, human-written
+**commit message** describing *what* changed and *why*:
+
+```bash
+git commit -m "commit message"
+```
+
+![](img/commit-chain.png){width="100%"}
+
+::: {.caption}
+A single branch is simply a chain of commits — each one a hash and a message,
+each one a place you can return to.
+:::
+
+:::
+::::
+
+---
+
+## Branches
+
+So far, every commit simply moved us forward along a single timeline. But
+what if we want to develop **two versions of the same project side by
+side** — say, a leaner version for the lab meeting and a fuller version
+for the paper? Git handles this with **branches**.
+
+:::: {.columns}
+::: {.column width="46%"}
+
+```bash
+# see which branches already exist
+git branch
+
+# create a new branch
+git branch lab-version
+```
+
+Every project starts with one default branch, traditionally called
+**`main`** (older projects sometimes still call it `master`).
+
+::: {.key-concept}
+Choose branch names that describe their *purpose* — e.g. `lab-taks`,
+`eyetracking-taks` — future you will be grateful.
+:::
+
+:::
+::: {.column width="54%"}
+
+![](img/two-branches.png){width="100%"}
+
+::: {.caption}
+`main` keeps moving forward, while `lab-task` grows alongside it —
+independently, without disturbing one another.
+:::
+
+:::
+::::
+
+---
+
+## Splitting off and switching to a new branch
+
+Creating a branch is only half the story — to actually *work* on it, you
+need to **switch** to it. Switching is what moves you, and the files in
+your project folder, to a different point in the project's history.
+
+```bash
+# the two-step way: create, then switch
+git branch lab-task
+git checkout lab-task
+
+# the one-step shortcut: create AND switch at once
+git checkout -b lab-task
+
+# the modern equivalent (newer Git versions)
+git switch -c lab-task
+```
+
+::: {.key-concept}
+Switching branches doesn't *copy* anything — it swaps out the contents of
+your project folder behind the scenes, so that what you see always matches
+the branch you're currently on. This is also exactly what makes Git feel
+like "one file that quietly changes shape" rather than a pile of copies.
+:::
+
+::: {.highlight-box}
+Once you're on your new branch, everything you learned earlier still
+applies: edit your files, then `git add` and `git commit` as usual — your
+new commits will be added to *this* branch, leaving `main` untouched.
+:::
+
+---
+
+## Merging branches
+
+Eventually, the work on a branch is ready to rejoin the main line. This is
+called **merging** — and it, too, is just two commands:
+
+```bash
+git checkout main      # switch to the branch you want to merge INTO
+git merge lab-task     # bring lab-task's history into main
+```
+
+:::: {.columns}
+::: {.column width="46%"}
+
+Git looks at the history of both branches, works out everything that
+changed since they diverged, and — if it can — combines the two
+automatically into a new **merge commit**: a single commit with *two*
+parents, one from each branch.
+
+::: {.key-concept}
+If the two branches changed *different* parts of the project — different
+files, or different sections of the same file — Git merges them
+completely automatically. Most merges are this simple, and you'll barely
+notice them happening.
+:::
+
+:::
+::: {.column width="54%"}
+
+![](img/merge.png){width="100%"}
+
+::: {.caption}
+`lab-task` rejoins `main` at a merge commit — a single point in history
+with two parents, carrying the combined work of both branches.
+:::
+
+:::
+::::
+
+---
+
+## Merge conflicts
+
+Every so often, both branches change the *same* lines of the *same* file
+in different ways. Now Git genuinely cannot decide which version is
+"correct" — so, sensibly, it stops and asks you.
+
+This is a **merge conflict**. Git marks the disputed section directly
+inside the file itself:
+
+```{.bash .terminal-output}
+<<<<<<< HEAD
+your version of this paragraph
+=======
+their version of this paragraph
+>>>>>>> lab-task
+```
+
+To resolve it, you simply edit the file by hand — keep your version,
+theirs, a combination of both, or something new entirely — delete the
+`<<<<<<<`, `=======` and `>>>>>>>` markers, and complete the merge as if it
+were any other commit:
+
+```bash
+git add manuscript.txt
+git commit
+```
+
+::: {.highlight-box}
+A conflict is not a sign that something went wrong, and it is not an
+emergency. It's simply Git pausing at the one point where it genuinely
+needs a human decision — pick the right version, save, and carry on.
+:::
+
+---
+
+## Branches: a word of caution
+
+A couple of ideas that feel confusing at first, but become second nature
+with practice:
+
+::: {.objective-list}
+
+- You can only ever **be in one place** in the entire project history at
+  once — Git calls this `HEAD`. Switching branches *moves* you there.
+- It is essential to always know **which branch you are currently on** —
+  `git status` and `git branch` will both tell you, every time.
+- History *can* be rewound or rewritten — but doing so safely is an
+  advanced skill. It is almost always easier, and much safer, to start a
+  **new branch** than to try to "undo" an old one.
+
+:::
+
+::: {.highlight-box}
+**Rule of thumb:** when in doubt — branch, don't rewrite. A new branch
+costs nothing and can always be deleted; rewritten history can be very
+hard to put back together.
+:::
+
+---
+
+# Section 3 — Working with others {.section-title background-color="#2c3e50"}
+
+---
+
+## Remote: sharing your work with the world
+
+Everything we have done so far has happened entirely **on your own
+computer**. But Git was designed from day one for collaboration — sharing
+and synchronising work is built right in.
+
+:::: {.columns}
+::: {.column width="48%"}
+
+- A **remote** is simply a copy of your repository hosted somewhere else
+  — most commonly on **GitHub**
+- Just as you have branches locally, the remote has its own branches too
+- First, tell Git where the remote project lives, and give it a name:
+
+```bash
+git remote add origin <git-repo-url>
+```
+
+- Then send ("push") your work there:
+
+```bash
+git push -u origin <branch-name>
+```
+
+`origin` is simply the *conventional* name for your main remote, and
+`<branch-name>` is the branch you want to push — you are free to call
+either whatever you like:
+
+```bash
+git push -u orbit nasa
+```
+
+:::
+::: {.column width="52%"}
+
+![](img/local-remote.png){width="100%"}
+
+::: {.caption}
+Local branches and remote branches mirror one another — `push` sends your
+work there, `pull` brings everyone else's work back.
+:::
+
+:::
+::::
+
+---
+
+## A simple solo workflow
+
+::: {.caption}
+Working alone, your local `main` and GitHub's `origin/main` stay in sync through `push` and `pull`.
+:::
+
+![](img/solo-workflow.png){width="78%" fig-align="center"}
+
+A reliable routine for working on your own project, start to finish:
+
+```bash
+# 1. at the start of every working session
+git pull                          # fetch any changes made elsewhere
+
+# 2. ... do your work, e.g. "add a new analysis" ...
+
+# 3. record what you did
+git add manuscript.txt
+git commit -m "Added script for new analysis in manuscript.txt"
+
+# 4. share it
+git push 
+```
+
+::: {.key-concept}
+**Pull early, commit often, push when you're ready to share.** Small,
+frequent commits with clear messages are far easier to understand — and
+to undo, if you ever need to — than one enormous commit at the end of the
+day.
+:::
+
+---
+
+## A collaborative workflow
+
+::: {.caption}
+Each collaborator's `working-branch` lives alongside `main`, both locally and on GitHub — kept apart until it's ready to be merged.
+:::
+
+![](img/collab-local-remote.png){width="78%" fig-align="center"}
+
+When other people are working on the same project, a little more care
+keeps everyone's work safe and untangled:
+
+```bash
+git checkout main                  # make sure you start from `main`
+git pull                           # get everyone else's latest changes
+
+git checkout -b working-branch     # create *and* switch to a new branch
+
+# ... do your work, e.g. "add a new analysis" ...
+
+git add manuscript.txt                                            # stage your changes
+git commit -m "Added script for new analysis in manuscript.txt"   # commit your changes
+
+git push -u origin working-branch  # send your branch to the remote
+```
+
+::: {.highlight-box}
+This pushes your work to **`origin/working-branch`** — *not* to `main`.
+Your collaborators' work on `main` stays completely untouched until you
+are ready to bring the two together.
+:::
+
+---
+
+## Merging on GitHub: pull requests
+
+::: {.objective-list}
+
+- The actual **merge** usually happens on GitHub itself, not on the
+  command line
+- A **Pull Request** — literally "please *pull* my changes into yours" —
+  gives a colleague the chance to **review your code** before it becomes
+  part of `main`
+
+:::
+
+![](img/pr-approval.png){width="78%" fig-align="center"}
+
+::: {.caption}
+A pull request travels from branch to review to approval — only then is it merged into `main`.
+:::
+
+::: {.key-concept}
+This is one of Git's most powerful features for collaborative,
+reproducible science: every proposed change is visible, can be discussed
+line-by-line, and is permanently recorded — long after the conversation
+that produced it has been forgotten.
+:::
+
+---
+
+## A Pull Request, in real life
+
+::: {.caption}
+A real Pull Request on GitHub: the proposed changes are listed, can be
+discussed line-by-line, checked for conflicts, and merged with a single
+click once a reviewer is happy.
+:::
+
+![](img/pull_request.png){width="80%" fig-align="center"}
+
+---
+
+## Keeping the noise out: `.gitignore`
+
+:::: {.columns}
+::: {.column width="48%"}
+
+Not everything in a project folder belongs in version control —
+generated output, large data files, personal credentials, editor and OS
+clutter…
+
+A **`.gitignore`** file simply lists patterns for the files and folders
+Git should never track, stage, or commit — no matter how often you
+`git add -A`.
+
+::: {.key-concept}
+Add a `.gitignore` **early** — ideally before your very first commit.
+Once a file has been committed, listing it in `.gitignore` will *not*
+make Git forget about it.
+:::
+
+:::
+::: {.column width="52%"}
+
+A typical `.gitignore` for a small research project:
+
+```bash
+# generated output — can always be rebuilt
+_site/
+.quarto/
+*.html
+
+# editor & OS clutter
+.DS_Store
+.vscode/
+
+# secrets — never commit these!
+.env
+credentials.json
+```
+
+::: {.warning-box}
+**Secrets are special:** if a password or API key is ever committed,
+it lives in the project's history *forever* — even if you delete it in
+a later commit. `.gitignore` it from the very start.
+:::
+
+:::
+::::
+
+---
+
+# Section 4 — Getting started {.section-title background-color="#2c3e50"}
+
+---
+
+## Practicalities: installing Git
+
+:::: {.columns}
+::: {.column width="33%"}
+
+**🪟 Windows**
+
+- Install **Git for Windows** (`git-scm.com`)
+- This also installs **Git Bash** — a terminal that understands the
+  Unix-style commands used in this talk (and almost every tutorial online)
+- The Command Prompt and PowerShell can run Git too, but their everyday
+  syntax differs — Git Bash is the easiest place to start
+
+:::
+::: {.column width="33%"}
+
+**🍎 macOS**
+
+- Often pre-installed — check with:
+
+```bash
+git --version
+```
+
+- Otherwise install via the **Xcode Command Line Tools**, or with
+  **Homebrew**:
+
+```bash
+brew install git
+```
+
+- Use the built-in **Terminal**
+
+:::
+::: {.column width="33%"}
+
+**🐧 Linux**
+
+- Usually pre-installed, or one line away via your package manager:
+
+```bash
+sudo apt install git
+```
+
+- Use your regular terminal
+
+:::
+::::
+
+---
+
+## Practicalities: authentication
+
+:::: {.columns}
+::: {.column width="44%"}
+
+There are several ways to prove your identity to GitHub:
+
+::: {.objective-list}
+
+- **HTTPS** — username and a personal access token
+- **SSH** — a cryptographic key pair; by far the **most common** choice
+  for everyday work
+- **GitHub CLI** (`gh auth login`) — a helper that sets the others up
+  for you
+
+:::
+
+::: {.key-concept}
+Your **private** key never leaves your computer. Only the **public**
+key — which is useless without its private partner — is uploaded to
+GitHub.
+:::
+
+Full step-by-step setup instructions:
+[gist.github.com/ozika — SSH key setup](https://gist.github.com/ozika/821795a4e07a0b3d7cba5a0da0320519)
+
+:::
+::: {.column width="56%"}
+
+![](img/ssh-keys.png){width="100%"}
+
+```bash
+# 1. generate a new key pair
+ssh-keygen -t ed25519 -C "your_email@example.com"
+
+# 2. start the agent and register your key
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/<keyname>
+
+# 3. copy the PUBLIC key and add it to your GitHub account
+cat ~/.ssh/<keyname>.pub
+
+# 4. test the connection
+ssh -T git@github.com
+```
+
+:::
+::::
+
+---
+
+
+
+## Some file formats are more "Git-friendly" than others
+
+Git is built to track **plain-text** files line by line — which means it
+can show you precisely *what* changed, and even combine changes made by
+different people.
+
+:::: {.columns}
+::: {.column width="50%"}
+
+::: {.do-box}
+**A great fit:**
+`.txt`, `.md`, `.qmd`/`.Rmd`, `.py`, `.R`, `.csv`, `.json`, `.yml` — and
+most images (`.png`, `.jpg`)
+:::
+
+:::
+::: {.column width="50%"}
+
+::: {.warning-box}
+**A poor fit:**
+large binary files — videos, raw datasets, compiled programs. Git keeps
+*every* version forever, so these bloat a repository very quickly.
+:::
+
+:::
+::::
+
+::: {.key-concept}
+Images are stored as a whole rather than line-by-line, so Git can't show
+you *what* changed inside one — but they are usually small enough to
+track sensibly all the same.
+:::
+
+---
+
+## Git do's and don'ts
+
+:::: {.columns}
+::: {.column width="50%"}
+
+::: {.warning-box}
+**Don't**
+
+- 🚫 Commit large files — anything over roughly **50 MB** needs special
+  treatment (e.g. Git LFS), and ideally shouldn't live in a code
+  repository at all
+- 🚫 Put a Git repository inside a synced cloud folder (Google Drive,
+  Dropbox, OneDrive) — the sync service and Git both try to manage the
+  same files, and the result is, at best, confusing, and at worst, a
+  corrupted repository
+:::
+
+:::
+::: {.column width="50%"}
+
+::: {.do-box}
+**Do**
+
+- ✅ Commit early and often — small, focused commits are easier to
+  understand (and to undo) than one giant one
+- ✅ Write commit messages for your *future self*: what changed, and why
+- ✅ Keep code and data apart — code in Git, data on GIN (or another
+  proper data store)
+:::
+
+:::
+::::
+
+---
+## Setting up a Git project in the UMI Lab
+
+A short checklist that follows the lab's own protocol — see the
+[UMI Lab Wiki: Git project setup](https://ozika.github.io/umi-lab-wiki/tutorials/git-project-setup.html)
+for the full guide:
+
+
+
+---
+
+# Thank you! Questions? {.section-title background-color="#2c3e50"}

@@ -1,0 +1,25 @@
+digraph branches {
+  rankdir=LR;
+  bgcolor="transparent";
+  nodesep=0.6;
+  ranksep=0.6;
+  node [shape=circle, style=filled, fontname="Helvetica", fontsize=11,
+        width=0.5, fixedsize=true, fontcolor="white", color="white", penwidth=1.5,
+        label=""];
+  edge [color="#9aa7b5", penwidth=2.4, arrowsize=0.6, dir=none];
+
+  m1 [fillcolor="#1B2A41",
+      xlabel=<<font color="#1B2A41" point-size="15"><b>main</b></font>>];
+  m2 [fillcolor="#1B2A41"];
+  m3 [fillcolor="#1B2A41"];
+
+  b1 [fillcolor="#F05133",
+      xlabel=<<font color="#F05133" point-size="15"><b>lab-task</b></font>>];
+  b2 [fillcolor="#F05133"];
+
+  m1 -> m2 -> m3;
+  m2 -> b1 [color="#F05133"];
+  b1 -> b2 [color="#F05133"];
+
+  { rank=same; m3; b2 }
+}

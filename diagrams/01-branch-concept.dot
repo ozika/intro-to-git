@@ -1,0 +1,26 @@
+digraph concept {
+  rankdir=LR;
+  bgcolor="transparent";
+  nodesep=0.7;
+  ranksep=0.7;
+  node [shape=circle, style=filled, fontname="Helvetica", fontsize=11,
+        width=0.5, fixedsize=true, fontcolor="white", color="white", penwidth=1.5,
+        label=""];
+  edge [color="#9aa7b5", penwidth=2.4, arrowsize=0.6, dir=none];
+
+  m1 [fillcolor="#1B2A41",
+      xlabel=<<font color="#1B2A41" point-size="15"><b>main</b></font>>];
+  m2 [fillcolor="#1B2A41"];
+  m3 [fillcolor="#1B2A41"];
+  m4 [fillcolor="#1B2A41", xlabel=<<font color="#333333" point-size="11">prepare<br/>submission</font>>];
+
+  e1 [fillcolor="#F05133",
+      xlabel=<<font color="#F05133" point-size="15"><b>experimental-condition</b></font>>];
+  e2 [fillcolor="#F05133", xlabel=<<font color="#333333" point-size="11">tweak<br/>parameters</font>>];
+
+  m1 -> m2 -> m3 -> m4;
+  m2 -> e1 [color="#F05133"];
+  e1 -> e2 [color="#F05133"];
+
+  { rank=same; m3; e2 }
+}

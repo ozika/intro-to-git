@@ -1,0 +1,39 @@
+digraph collab {
+  rankdir=LR;
+  bgcolor="transparent";
+  nodesep=0.5;
+  ranksep=1.1;
+  fontname="Helvetica";
+
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=12,
+        fontcolor="white", penwidth=0, margin="0.18,0.12"];
+  edge [fontname="Helvetica", fontsize=11, fontcolor="#333333", penwidth=2];
+
+  subgraph cluster_local {
+    label = "💻  Your computer";
+    fontname = "Helvetica-Bold";
+    fontsize = 14;
+    fontcolor = "#1B2A41";
+    style = "rounded";
+    color = "#1B2A41";
+    bgcolor = "#eef2f7";
+    L1 [label="main", fillcolor="#1B2A41"];
+    L2 [label="working-branch", fillcolor="#F05133"];
+  }
+
+  subgraph cluster_remote {
+    label = "☁️  GitHub  (origin)";
+    fontname = "Helvetica-Bold";
+    fontsize = 14;
+    fontcolor = "#0d7d76";
+    style = "rounded";
+    color = "#2EC4B6";
+    bgcolor = "#e8fbf9";
+    R1 [label="origin/main", fillcolor="#2EC4B6", fontcolor="#06302d"];
+    R2 [label="origin/working-branch", fillcolor="#2EC4B6", fontcolor="#06302d"];
+  }
+
+  L1 -> R1 [label="git push\n ", color="#1B2A41"];
+  L2 -> R2 [label="git push -u ", color="#F05133"];
+  R1 -> L1 [label=" \ngit pull", color="#2EC4B6"];
+}
