@@ -200,7 +200,7 @@ many different ways to interact with it:
 - 🖥️ **The command line** — what we will focus on today: it works
   everywhere, and every tutorial, forum post and AI assistant speaks this
   language first
-- 🐙 **GitKraken** — a graphical client that draws the branch structure of
+- 🐙 **Sourcetree** — a graphical client that draws the branch structure of
   your project for you
 - 🖱️ **GitHub Desktop** — a simple visual app for the everyday tasks
   (commit, push, pull)
@@ -871,7 +871,6 @@ track sensibly all the same.
 :::
 ::::
 
----
 ## Setting up a Git project in the UMI Lab
 
 A short checklist that follows the lab's own protocol — see the
@@ -883,3 +882,15 @@ for the full guide:
 ---
 
 # Thank you! Questions? {.section-title background-color="#2c3e50"}
+
+---
+
+## Further reading
+
+::: {.key-concept}
+📖 **[Version Control for Reproducible Research — Lennart Wittkuhn](https://lennartwittkuhn.com/version-control-book/)**
+
+A free, beautifully written online book that goes far beyond today's
+session — covering Git, GitHub, and version control as a foundation for
+reproducible, collaborative research.
+:::

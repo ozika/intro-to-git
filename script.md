@@ -129,7 +129,7 @@ interact with it.
   friendly at first, but it's the version every tutorial, every textbook,
   and (increasingly) every AI assistant teaches first — because it works
   identically everywhere, on every machine, with no exceptions.
-- **GitKraken** — a graphical client that draws your branch structure as
+- **Sourcetree** — a graphical client that draws your branch structure as
   an actual picture, which some people find much easier to reason about.
 - **GitHub Desktop** — a simple visual app that covers the everyday
   basics: stage, commit, push, pull.
