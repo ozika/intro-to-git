@@ -875,13 +875,17 @@ track sensibly all the same.
 
 A short checklist that follows the lab's own protocol — see the
 [UMI Lab Wiki: Git project setup](https://ozika.github.io/umi-lab-wiki/tutorials/git-project-setup.html)
-for the full guide:
 
 
 
 ---
 
-# Thank you! Questions? {.section-title background-color="#2c3e50"}
+## Collaborating on UMI wiki
+
+How to collaborate on our lab wiki: an example
+[UMI Lab Wiki](https://github.com/ozika/umi-lab-wiki)
+
+
 
 ---
 
